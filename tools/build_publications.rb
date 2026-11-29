@@ -130,13 +130,13 @@ def render_entry(p, tag, problems)
     venue += " (#{p['year']})"
   end
   links = []
-  links << %(<a href="#{h(p['oa_url'])}">#{oa_label(p['oa_url'])}</a>) if p['oa_url']
+  links << %(<a href="#{h(p['oa_url'])}" target="_blank" rel="noopener">#{oa_label(p['oa_url'])}</a>) if p['oa_url']
   if !p['oa_url'] && (path = local_link(p, problems))
-    links << %(<a href="#{h(path)}">PDF</a>)
+    links << %(<a href="#{h(path)}" target="_blank" rel="noopener">PDF</a>)
   elsif p['oa_url'] && p['local_pdf']
     problems << "#{p['id']}: has both oa_url and local_pdf (only the open-access link is shown)"
   end
-  links << %(<a href="https://doi.org/#{h(p['doi'])}">DOI</a>) if p['doi']
+  links << %(<a href="https://doi.org/#{h(p['doi'])}" target="_blank" rel="noopener">DOI</a>) if p['doi']
   links << %(<a class="pub-bib-toggle" href="bib/#{h(p['id'])}.bib">BibTeX</a>)
   link_html = links.empty? ? '' : %( <span class="pub-links">[#{links.join('] [')}]</span>)
   tag_html = tag ? %(<span class="pub-tag pub-#{p['type']}" title="#{h(TYPES[p['type']][1])}">#{tag}</span> ) : ''
