@@ -4,7 +4,7 @@ For more information, see http://andreasviklund.com/templates/andreas01/
 */
 
 /* Main body */
-body {background:#f4f4f4 url(images/bg.gif) top center repeat-y; color:#404040; font:76% Verdana,Tahoma,Arial,sans-serif; margin:0 auto; padding:0;}
+body {background:#f4f4f4; color:#404040; font:76% Verdana,Tahoma,Arial,sans-serif; margin:0 auto; padding:0;}
 #wrap {background:#fff; color:#404040; margin:0 auto; width:760px;}
 
 /* Basic tags */
@@ -91,3 +91,32 @@ p {text-align:justify; margin:0 0 1.4em;}
 .publications .pub-title {font-weight:700;}
 .publications .pub-links {white-space:nowrap;}
 .publications .pub-links a {font-weight:400;}
+
+/* ===== Wide + responsive layout (overrides) ===== */
+html {-webkit-text-size-adjust:100%;}
+body {background:#f4f4f4;}
+#wrap {width:auto; max-width:1200px; padding:10px 10px 0; box-shadow:0 0 60px rgba(0,0,0,0.08);}
+#header {margin-top:0;}
+#footer {width:auto;}
+#frontphoto {height:auto;}
+#frontphoto .landscape {width:100%; height:auto; aspect-ratio:760/153; object-fit:cover;}
+#frontphoto .portrait {top:50%; right:2.6%; width:auto; height:72%; aspect-ratio:1; transform:translateY(-50%);}
+#contentwide img {max-width:100%; height:auto; box-sizing:border-box;}
+
+@media (max-width:700px) {
+  body {font-size:88%;}
+  p {text-align:left;}
+  #header {height:auto; margin:0;}
+  #header h1 {float:none; width:auto; font-size:1.6em; margin:0 0 8px;}
+  #frontphoto .landscape {aspect-ratio:4/1; object-position:50% 50%;}
+  #leftside {float:none; width:auto; margin:0 0 12px;}
+  #leftside .avmenu > ul {display:flex; flex-wrap:wrap; gap:5px; width:auto; margin:0; padding:0;}
+  #leftside .avmenu li {display:block; width:auto;}
+  #leftside .avmenu li a, #leftside .avmenu li span {float:none; display:inline-block; width:auto; margin:0; padding:6px 10px 6px 6px;}
+  #leftside .avmenu li.webgen-menu-submenu {flex-basis:100%;}
+  #leftside .avmenu > ul > li.webgen-menu-submenu {order:1;}
+  #leftside .avmenu ul ul, #leftside .avmenu ul ul ul {display:flex; flex-wrap:wrap; gap:4px; width:auto; margin:5px 0 0 12px; padding:0;}
+  #leftside .avmenu ul ul a, #leftside .avmenu ul ul ul a {width:auto; padding:4px 8px 4px 5px;}
+  #contentwide {border-left:0; margin:0 0 5px; padding:0; overflow-x:auto;}
+  #contentwide li {max-width:100%;}
+}
